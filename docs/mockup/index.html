@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyllo Bakes — UI mockup</title>
+<style>
+:root{--cream:#faf4e8;--card:#fffdf8;--ink:#3f3a35;--mut:#8b8378;--line:#e5ddcf;
+--sage:#7d8b6f;--sage-d:#5f6b54;--rose:#b56a63;--rose-d:#9c554f;--gold:#c8a05a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.5 Georgia,serif;padding:16px;max-width:480px;margin:auto}
+.sans{font-family:system-ui,sans-serif}
+.brand{text-align:center;padding:14px 0 4px}
+.brand img{width:64px;border-radius:50%}
+.brand h1{font:italic 400 42px/1.15 Georgia,serif;color:var(--rose)}
+.brand .sub{letter-spacing:.28em;font-size:11px;color:var(--sage-d);font-family:system-ui,sans-serif}
+.tagline{color:var(--rose);font-weight:600;text-align:center;margin:10px 0 2px;font-family:system-ui,sans-serif}
+.demo{color:var(--mut);font-size:11.5px;text-align:center;margin-bottom:12px}
+.tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:10px 0 14px;position:sticky;top:0;background:var(--cream);padding:8px 0;z-index:5}
+.tabs span{padding:6px 2px;color:var(--mut);cursor:pointer;font-family:system-ui,sans-serif;font-size:14px}
+.tabs .on{color:var(--rose);border-bottom:2px solid var(--rose);font-weight:600}
+h2{color:var(--sage-d);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 8px;font-family:system-ui,sans-serif}
+.cta{display:block;background:var(--rose);color:#fff;text-align:center;padding:14px;border-radius:26px;font-family:system-ui,sans-serif;font-weight:600;font-size:16px;text-decoration:none;margin:14px 0 6px}
+.meta{color:var(--mut);font-size:12.5px;text-align:center;font-family:system-ui,sans-serif}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.gal figcaption{font-size:11.5px;padding:6px 8px;color:var(--ink)}
+.chips{position:sticky;top:47px;background:var(--cream);padding:8px 0;z-index:4}
+.chip{display:inline-block;padding:6px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:13px;font-family:system-ui,sans-serif;margin:0 6px 6px 0;cursor:pointer}
+.chip.sel{border-color:var(--sage);background:var(--sage);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.card .t{font-weight:600}
+.card .d{color:var(--mut);font-size:12.5px;font-family:system-ui,sans-serif}
+.price{float:right;color:var(--rose-d);font-weight:600;font-family:system-ui,sans-serif;font-size:13px}
+.ing{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;font-family:system-ui,sans-serif}
+.ing .q{color:var(--rose-d)}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-d);margin:14px 0 4px;font-family:system-ui,sans-serif}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;color:var(--ink);font-family:system-ui,sans-serif}
+.btn{display:inline-block;margin-top:6px;margin-right:8px;padding:8px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-family:system-ui,sans-serif;cursor:pointer}
+.btn.pri{background:var(--sage);color:#fff;border:none;font-weight:600}
+.btn.no{color:#a55}
+.st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11.5px;font-family:system-ui,sans-serif;font-weight:600}
+.st.new{background:#f3e8d7;color:#8a6d3b}.st.acc{background:#e3ecdd;color:var(--sage-d)}.st.dec{background:#f2dedb;color:var(--rose-d)}
+.sync{font-size:11.5px;font-family:system-ui,sans-serif;margin-top:4px}
+.sync.pend{color:#b07d2e}.sync.fail{color:var(--rose-d)}
+.pg{display:none}.pg.on{display:block}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--sage-d);color:#fff;padding:10px 20px;border-radius:20px;font:13px system-ui,sans-serif;opacity:0;transition:.3s}
+@media (max-width:420px){.brand h1{font-size:34px}}
+</style></head><body>
+<div class="brand"><img src="logo.png" alt="Kyllobakes logo"><div class="sub">CAKES &amp; SWEET CREATIONS</div></div>
+<div class="tagline">Custom Cakes • Cupcakes • Sweet Creations</div>
+<div class="demo sans">demo mockup · menu content pending owner sign-off (D1) · fake workroom data</div>
+<div class="tabs"><span class="on" id="t-home" onclick="pg('home')">Home</span><span id="t-menu" onclick="pg('menu')">Menu</span><span id="t-gal" onclick="pg('gal')">Gallery</span><span id="t-order" onclick="pg('order')">Order</span><span id="t-work" onclick="pg('work')">Workroom</span></div>
+
+<div class="pg on" id="p-home">
+<div class="card" style="text-align:center;padding:26px 16px;background:#f6efdf">
+<img src="logo.png" alt="Kyllobakes" style="width:230px;border-radius:50%">
+<div class="d sans" style="margin-top:10px">handcrafted in Puyallup, WA</div></div>
+<a class="cta" href="#" onclick="pg('order');return false">Request an order</a>
+<div class="meta">local pickup · Puyallup, WA · text or email to confirm</div>
+<h2>Popular right now</h2>
+<div class="card"><span class="t">Signature Birthday Bash</span><div class="d">funfetti, your frosting, sprinkles — 6" round from $35</div></div>
+<div class="card"><span class="t">Filled cupcakes</span><div class="d">curd or compote center — $30 / dozen</div></div>
+</div>
+
+<div class="pg" id="p-menu">
+<div class="chips" id="mchips"></div>
+<div id="mbody"></div>
+</div>
+
+<div class="pg" id="p-gal">
+<h2>From her kitchen</h2>
+<div class="gal">
+<figure><img src="gallery/p4-1.jpg" alt=""><figcaption>Fresh berry naked cake</figcaption></figure>
+<figure><img src="gallery/p4-2.jpg" alt=""><figcaption>Ice cream cone cupcakes</figcaption></figure>
+<figure><img src="gallery/p4-3.jpg" alt=""><figcaption>Wedding dessert table</figcaption></figure>
+<figure><img src="gallery/p4-4.jpg" alt=""><figcaption>Classic rosette cupcakes</figcaption></figure>
+<figure><img src="gallery/p4-5.jpg" alt=""><figcaption>Wildflower birthday cake</figcaption></figure>
+<figure><img src="gallery/p4-6.jpg" alt=""><figcaption>Safari 1st birthday</figcaption></figure>
+<figure><img src="gallery/p4-7.jpg" alt=""><figcaption>Teddy bear smash cake</figcaption></figure>
+<figure><img src="gallery/p4-8.jpg" alt=""><figcaption>Painted floral birthday</figcaption></figure>
+<figure><img src="gallery/p4-9.jpg" alt=""><figcaption>Grad cap pull-apart cake</figcaption></figure>
+<figure><img src="gallery/p5-1.jpg" alt=""><figcaption>Sea turtle smash cake</figcaption></figure>
+<figure><img src="gallery/p5-2.jpg" alt=""><figcaption>Yellow rose 18th birthday</figcaption></figure>
+<figure><img src="gallery/p5-3.jpg" alt=""><figcaption>Cheese board novelty cake</figcaption></figure>
+<figure><img src="gallery/p5-4.jpg" alt=""><figcaption>Luna's 1st birthday</figcaption></figure>
+<figure><img src="gallery/p5-5.jpg" alt=""><figcaption>Seahawks football pull-apart</figcaption></figure>
+<figure><img src="gallery/p5-6.jpg" alt=""><figcaption>Pastel snowflake cupcakes</figcaption></figure>
+<figure><img src="gallery/p5-7.jpg" alt=""><figcaption>Mother's Day rose cake</figcaption></figure>
+<figure><img src="gallery/p5-8.jpg" alt=""><figcaption>Mama flower pot cake</figcaption></figure>
+<figure><img src="gallery/p5-9.jpg" alt=""><figcaption>Heart-shaped rose cake</figcaption></figure>
+<figure><img src="gallery/p6-1.jpg" alt=""><figcaption>Teddy bear baby shower</figcaption></figure>
+<figure><img src="gallery/p6-2.jpg" alt=""><figcaption>Spider-Man birthday</figcaption></figure>
+<figure><img src="gallery/p6-3.jpg" alt=""><figcaption>Lavender ruffle smash cake</figcaption></figure>
+<figure><img src="gallery/p6-4.jpg" alt=""><figcaption>Pumpkin rosette cake</figcaption></figure>
+<figure><img src="gallery/p6-5.jpg" alt=""><figcaption>Mermaid tail cake</figcaption></figure>
+<figure><img src="gallery/p6-6.jpg" alt=""><figcaption>Train 2nd birthday</figcaption></figure>
+<figure><img src="gallery/p6-7.jpg" alt=""><figcaption>Cow print baby shower</figcaption></figure>
+<figure><img src="gallery/p6-8.jpg" alt=""><figcaption>Oreo birthday</figcaption></figure>
+<figure><img src="gallery/p6-9.jpg" alt=""><figcaption>Paw Patrol birthday</figcaption></figure>
+<figure><img src="gallery/p7-1.jpg" alt=""><figcaption>Moana 3rd birthday</figcaption></figure>
+<figure><img src="gallery/p7-2.jpg" alt=""><figcaption>Crumble rose cake</figcaption></figure>
+<figure><img src="gallery/p7-3.jpg" alt=""><figcaption>Thin Mint birthday</figcaption></figure>
+<figure><img src="gallery/p7-4.jpg" alt=""><figcaption>Daisy birthday</figcaption></figure>
+<figure><img src="gallery/p7-5.jpg" alt=""><figcaption>Anniversary bouquet</figcaption></figure>
+<figure><img src="gallery/p7-6.jpg" alt=""><figcaption>Green eggs &amp; ham birthday</figcaption></figure>
+</div>
+<div class="meta sans" style="text-align:left;margin-top:8px">photos + captions from her current menu PDF — photo rights pending owner sign-off (D1)</div>
+</div>
+
+<div class="pg" id="p-order">
+<h2>Custom order request</h2>
+<label>Needed by</label><input type="date" value="2027-01-17">
+<label>Product</label><div id="prod"></div>
+<label>Size</label><div id="size"></div>
+<label>Cake flavor</label><div id="flav"></div>
+<label>Design notes</label><textarea rows="3" placeholder="Birthday girl loves llamas, pastel palette…"></textarea>
+<label>Your name</label><input placeholder="Jordan">
+<label>Reply contact</label><input placeholder="phone or email">
+<div style="margin:16px 0"><span class="btn pri" style="padding:12px 30px" onclick="show('✓ request sent — owner notified (demo)')">Send request</span></div>
+<div class="meta sans">no account needed · you'll hear back by text/email</div>
+</div>
+
+<div class="pg" id="p-work">
+<h2>Owner — order requests</h2>
+<div class="card"><span class="st new">new</span> <span class="t">Jordan · Jan 17 · 8" round</span>
+<div class="d">llama theme, funfetti · texted "can you do pastel?"</div>
+<div style="margin-top:8px"><span class="btn pri" onclick="ok(this,'accepted')">Accept</span><span class="btn" onclick="ok(this,'rescheduled')">Reschedule</span><span class="btn no" onclick="ok(this,'declined')">Decline</span></div></div>
+<div class="card"><span class="st acc">accepted</span> <span class="t">Sam · Jan 22 · filled cupcakes ×2 dz</span>
+<div class="d sync pend">⏳ calendar event pending (retrying)</div>
+<div style="margin-top:8px"><span class="btn" onclick="ok(this,'rescheduled')">Reschedule</span><span class="btn no" onclick="ok(this,'cancelled')">Cancel</span></div></div>
+<div class="card"><span class="st acc">accepted</span> <span class="t">Priya · Feb 2 · 2-tier</span>
+<div class="d sync fail">✕ calendar sync failed — <u>retry</u></div>
+<div style="margin-top:8px"><span class="btn" onclick="ok(this,'rescheduled')">Reschedule</span><span class="btn no" onclick="ok(this,'cancelled')">Cancel</span></div></div>
+<div class="card" style="opacity:.55"><span class="st dec">declined</span> <span class="t">Anonymous · Jan 30 · sculpted dinosaur</span>
+<div class="d">too short a lead time</div></div>
+</div>
+
+<div id="toast"></div>
+<script>
+const M={Signature:[["Birthday Bash","funfetti, your frosting, sprinkles"],
+["Cookies & Cream","chocolate cake, cookies-and-cream frosting"],
+["Blueberry Lemonade","lemon cake, blueberry compote"],
+["Berry Bliss","vanilla, mixed-berry compote"],
+["Reese's","peanut butter + chocolate"],
+["Snickers","toffee, peanut butter, chocolate chips"],
+["Piña Colada","coconut, pineapple"],
+["Pumpkin Spice Latte","spice cake, toasted marshmallow"],
+["Scarlet & Cream","red velvet, cream cheese"],
+["24 Carrot Gold","carrot, cinnamon"]],
+Cupcakes:[["Standard cupcakes","$25 / dozen"],["Filled cupcakes","$30 / dozen"]],
+"Sheet cakes":[["¼ sheet · ~24 servings","$60–70"],["½ sheet · ~48 servings","$100–120"]],
+"Custom cakes":[["4\" smash cake","$20–25"],["6\" round (3 layers)","$35–40"],["8\" round","$55–65"],["10\" round","$75–85"],["12\" round","$95–110"],["2–3 tier","price on request"]]};
+let mc=Object.keys(M)[0];
+function rmenu(){document.getElementById("mchips").innerHTML=Object.keys(M).map(k=>`<span class="chip ${k==mc?"sel":""}" onclick="mc='${k}';rmenu()">${k}</span>`).join("");
+document.getElementById("mbody").innerHTML=M[mc].map(x=>`<div class="card"><span class="price">${x[1].startsWith("$")?x[1]:""}</span><span class="t">${x[0]}</span><div class="d">${x[1].startsWith("$")?"":x[1]}</div></div>`).join("")+
+(mc=="Custom cakes"?`<div class="d sans" style="margin-top:8px">priced by design complexity — fondant/sculpted work quoted separately</div>`:"")}
+const P=["Cake","Cupcakes","Sheet","Smash"],S=["6\"","8\"","10\"","12\"","tier"],
+F=["Chocolate","Vanilla","Marble","Red Velvet","Funfetti","Lemon","Carrot","Ube","Pandan","+ 13 more"];
+function pick(id,arr,n){document.getElementById(id).innerHTML=arr.map((x,i)=>`<span class="chip ${i<n?"sel":""}" onclick="tog(this)">${x}</span>`).join("")}
+function tog(e){e.classList.toggle("sel")}
+function ok(b,s){const c=b.closest(".card");c.querySelector(".st").className="st "+(s=="declined"||s=="cancelled"?"dec":"acc");c.querySelector(".st").textContent=s;show("✓ "+s+" (demo)")}
+function pg(t){["home","menu","gal","order","work"].forEach(x=>{document.getElementById("p-"+x).className="pg"+(x==t?" on":"");document.getElementById("t-"+x).className=x==t?"on":""});
+if(t=="menu")rmenu()}
+function show(t){const x=document.getElementById("toast");x.textContent=t;x.style.opacity=1;setTimeout(()=>x.style.opacity=0,1600)}
+pick("prod",P,1);pick("size",S,1);pick("flav",F,1);
+const q=new URLSearchParams(location.search).get("pg");if(q)pg(q);
+</script></body></html>

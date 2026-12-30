@@ -1,0 +1,51 @@
+# M3b: local/self-host runnable order service. `docker compose up` — the app
+# migrates its own schema on start (dev convenience: single db superuser;
+# production keeps the documented migrator/runtime role split, which is an
+# infra action per docs/order-schema.md §5, not a compose concern).
+# Fakes stay default (ALERT_ADAPTER/CALENDAR_ADAPTER=fake) — real adapters
+# are a later milestone. Dev-only placeholder credentials; never reuse these.
+# Note: -p publishing is a no-op on this jail's daemon (homelab lesson);
+# probe the container IP here, or use a normal daemon.
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kbadmin
+      POSTGRES_PASSWORD: kbdev
+      POSTGRES_DB: kb_orders
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kbadmin -d kb_orders"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      # 18+ convention: mount /var/lib/postgresql (version-specific subdir
+      # inside); a /var/lib/postgresql/data mount is detected as "unused" and
+      # refuses to start.
+      - kb-pgdata:/var/lib/postgresql
+
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/kb_orders
+      DB_USER: kbadmin
+      DB_PASSWORD: kbdev
+      DB_MIGRATE_ON_START: "true"
+      OWNER_API_TOKEN: dev-owner-token
+    ports:
+      - "127.0.0.1:18085:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  kb-pgdata:

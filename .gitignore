@@ -1,0 +1,28 @@
+# Credentials and private reference material are never source commits.
+.env
+.env.*
+!.env.example
+secrets/
+reference/*
+!reference/README.md
+
+# Local-only: prior-history archive, agent config, builder briefs.
+.git-archive/
+.opencode/
+.briefs/
+AGENTS.md
+
+# Worktrees stay within the site's one host mount, but outside source tracking.
+.worktrees/
+node_modules/
+dist/
+build/
+.next/
+out/
+.gradle/
+coverage/
+*.log
+.DS_Store
+
+# Builder env observations: local scratch sink for fleet rounds, never source.
+.opencode/env-notes.md
